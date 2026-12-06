@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Bot 中台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/context-markdown.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Bot 中台</h1>
+      <p id="summary"></p>
+    </header>
+    <section class="filters" aria-label="筛选事项">
+      <label class="search">搜索话题或结论
+        <input id="search" type="search" placeholder="输入关键词">
+      </label>
+      <label>Bot
+        <select id="bot"><option value="">全部 bot</option></select>
+      </label>
+      <label>状态
+        <select id="status"><option value="">全部状态</option></select>
+      </label>
+    </section>
+    <div class="results">
+      <p id="result-count" tabindex="-1"></p>
+      <output id="feedback" role="status" aria-live="polite">正在读取事项…</output>
+      <button id="retry" type="button" hidden>重试</button>
+    </div>
+    <ol id="items" class="items" aria-label="事项列表"></ol>
+  </main>
+  <dialog id="context-panel" class="context-panel" aria-labelledby="context-title">
+    <header class="context-header">
+      <div>
+        <h2 id="context-title"></h2>
+        <div id="context-metadata" class="metadata"></div>
+        <p id="context-source" class="context-source" hidden></p>
+      </div>
+      <button id="context-close" type="button" autofocus>关闭详情</button>
+      <div id="context-chat" class="context-chat"></div>
+    </header>
+    <div id="context-scroll" class="context-scroll" tabindex="0" aria-label="讨论上下文">
+      <p id="context-message" class="context-message" role="status"></p>
+      <article id="context-content" class="context-content"></article>
+    </div>
+  </dialog>
+</body>
+</html>
